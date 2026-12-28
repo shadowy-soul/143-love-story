@@ -151,7 +151,7 @@ export default function App() {
         </div>
         <div className={`rose-art ${roseOpened ? "rose-opened" : ""}`} role="group" aria-label="Interactive rose formed from 143 tiny multilingual love notes">
           <div className="rose-halo" />
-          <svg className="rose-notes" viewBox="0 0 420 460" aria-hidden="true">
+          <svg className="rose-notes" viewBox="0 0 420 460" role="group" aria-label="143 love notes in many languages">
             <defs>
               <linearGradient id="noteGlow" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#ffe4f2" />
@@ -165,6 +165,18 @@ export default function App() {
                 y={note.y}
                 transform={`rotate(${note.rotate} ${note.x} ${note.y})`}
                 textAnchor="middle"
+                className="rose-note"
+                role="button"
+                tabIndex={0}
+                aria-label={`Read love note: ${note.phrase}`}
+                onClick={() => { setChosenNote(note.phrase); setRoseOpened(true); }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setChosenNote(note.phrase);
+                    setRoseOpened(true);
+                  }
+                }}
               >{note.phrase}</text>
             ))}
             <path className="note-stem" d="M210 232 C212 290 204 350 210 420" />
