@@ -86,8 +86,7 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
 .reflection-chapter { align-items: center; text-align: center; background: radial-gradient(ellipse at 50% 40%, #402044, #100b1a 70%); }
 .reflection-chapter .chapter-label { align-self: flex-start; }
 .portrait-frame { position: relative; width: min(78vw, 310px); margin: 3rem auto 2rem; }
-.portrait-placeholder { aspect-ratio: 3/4; border: 1px solid #e9a9d55c; border-radius: 48% 48% 42% 42%; background: linear-gradient(145deg, #4a284b, #1b1428); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .8rem; color: #efb6d7; box-shadow: 0 0 55px #d35c9c20; }
-.portrait-placeholder span { font: italic 1rem var(--serif); }.portrait-placeholder small { color: #b69bb4; font-size: .65rem; }
+.portrait-placeholder { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border: 1px solid #e9a9d55c; border-radius: 48% 48% 42% 42%; background: linear-gradient(145deg, #4a284b, #1b1428); box-shadow: 0 0 55px #d35c9c20; }
 .portrait-reflection { height: 90px; margin-top: -1px; opacity: .25; transform: scaleY(-1); background: linear-gradient(#6c3b62, transparent); filter: blur(9px); }
 .centered-copy { text-align: center; margin-inline: auto; }.centered-copy p:not(.overline) { margin-inline: auto; }
 .bouquet-chapter { min-height: 900px; background: radial-gradient(ellipse at 50% 45%, #4b1b43, #100916 65%); align-items: center; text-align: center; }
