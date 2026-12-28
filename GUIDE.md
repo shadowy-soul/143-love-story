@@ -46,5 +46,14 @@ Test at widths 320px, 375px, 390px, 430px and desktop:
 ## 7. Accessibility and motion
 Keep meaningful image alt text, keyboard-accessible links and buttons, and the `prefers-reduced-motion` CSS rule. Avoid relying on hover alone; important interactions must also work with touch.
 
-## 8. Current limitations
-The first commit is a visual prototype. The rose is currently a stylized CSS illustration rather than the final text-particle rose; the lake reflection is a placeholder; the music toggle does not yet play audio; and the chapter transitions are not yet tied to scroll progress. These are planned implementation steps, not finished features.
+## 8. Current implementation notes
+- Chapters now reveal as they enter the viewport using `IntersectionObserver`; the effect automatically switches off for visitors who prefer reduced motion.
+- The rose now renders 143 individual text notes in an SVG. The current phrase bank contains a smaller set of multilingual translations repeated to create the 143-note composition. It is not yet a verified set of 143 distinct languages; that translation pass still needs careful review.
+- The portrait remains a placeholder until the repository is made private. Then add the chosen photo at `public/images/portrait/rimm.jpg` and replace the placeholder markup in `src/App.tsx`.
+- Music is not wired yet, so the non-functional sound toggle has been removed rather than pretending to play audio.
+
+## 9. Next build milestones
+1. Expand and review the translation data with native-language references until there are 143 distinct languages.
+2. Add the approved portrait after repository privacy is enabled.
+3. Add a real soundtrack with a clear play/pause control and a visitor gesture to start it.
+4. Add subtle parallax and a more convincing water reflection, then test on small phones.
