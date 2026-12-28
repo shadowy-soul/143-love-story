@@ -154,3 +154,6 @@
 @media (prefers-reduced-motion: reduce) {
   .story-progress span, .story-nav-dot, .story-nav-label { transition: none; }
 }
+
+.dream-scene { transform: translate3d(0, var(--story-parallax, 0px), 0); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .dream-scene { transform: none; } }
