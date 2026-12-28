@@ -22,7 +22,7 @@ The site now has a responsive opening, six connected story chapters, a text-part
 5. Open the local URL printed by Vite.
 
 ## Production build
-Run `npm run build`. Vite writes the production site to `dist/`.
+Run `npm run build`. Vite writes the production site to `dist/`. A GitHub Actions workflow (`.github/workflows/production-build.yml`) also runs the type-check and production build on pushes and pull requests, then stores `dist/` as a downloadable artifact.
 
 ## Where to edit
 - `src/App.tsx`: chapter content, names, messages, rose phrase data and interactions.
@@ -33,17 +33,20 @@ Run `npm run build`. Vite writes the production site to `dist/`.
 
 ## Change the portrait image (IMPORTANT)
 
-A real pink rose photograph is now shown in the reflection frame as a temporary visual. It is **not Rimm's photo**. The image is hosted by Unsplash and credited to Sandy Millar.
+A real pink rose photograph is now shown in the reflection frame as a temporary visual. It is **not Rimm's photo**. The image is hosted by Unsplash and credited to [Sandy Millar](https://unsplash.com/photos/pink-rose-flower-14cY2huT_C8).
 
 ### The one line you will change later
 
 Open **`src/App.tsx`**, find the `reflection-chapter` section, and look for this image element:
 
 ```tsx
+// CHANGE THIS URL when you add Rimm's approved photo.
 <img
   className="portrait-placeholder"
-  src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"  // ← CHANGE THIS URL
+  src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"
   alt="A soft blush-pink rose in bloom, photographed by Sandy Millar"
+  loading="lazy"
+  decoding="async"
 />
 ```
 
