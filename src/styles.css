@@ -141,3 +141,65 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Build pass 02: gentle chapter reveals and the text-particle rose. */
+.topbar-note {
+  color: #bca8bd;
+  font: italic .78rem var(--serif);
+  letter-spacing: .04em;
+}
+.chapter, .final-chapter {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity 900ms ease, transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+.chapter.is-visible, .final-chapter.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.rose-notes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px #ed83bd70);
+}
+.rose-notes text {
+  fill: #ffd9ee;
+  font: 5.7px Georgia, serif;
+  opacity: .88;
+  paint-order: stroke;
+  stroke: #e96eb2;
+  stroke-width: .16px;
+}
+.rose-notes text:nth-child(3n) { fill: #f5a9d2; opacity: .78; }
+.rose-notes text:nth-child(5n) { fill: #fff0f8; opacity: .96; }
+.rose-notes .note-stem {
+  fill: none;
+  stroke: #86ad87;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px #78a98290);
+}
+.rose-notes .note-leaf {
+  fill: #477c64;
+  stroke: #9dc39b;
+  stroke-width: 1;
+}
+.portrait-heart {
+  color: #f4b8d8;
+  font: 4rem var(--serif);
+  text-shadow: 0 0 25px #ed83bd;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter, .final-chapter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .topbar-note { font-size: .7rem; }
+  .rose-notes text { font-size: 5.2px; }
+}
