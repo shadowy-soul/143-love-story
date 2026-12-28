@@ -196,11 +196,12 @@ export default function App() {
       <section className="chapter reflection-chapter" id="reflection">
         <div className="chapter-label"><span>03</span> A LITTLE REFLECTION</div>
         <div className="portrait-frame">
-          <div className="portrait-placeholder">
-            <span className="portrait-heart">♡</span>
-            <span>Rimm's portrait will bloom here</span>
-            <small>Personal photo — added after repository privacy is enabled</small>
-          </div>
+          {/* TEMPORARY PLACEHOLDER — replace this image with Rimm's photo when ready. */}
+          <img
+            className="portrait-placeholder"
+            src="/images/portrait/temporary-placeholder.svg"
+            alt="A dreamy pink-and-purple garden placeholder, not Rimm's portrait"
+          />
           <div className="portrait-reflection" aria-hidden="true" />
         </div>
         <div className="chapter-copy centered-copy">
