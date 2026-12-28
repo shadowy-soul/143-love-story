@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#21112d"/><stop offset=".55" stop-color="#6d315f"/><stop offset="1" stop-color="#120d20"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffc5e4" stop-opacity=".95"/><stop offset="1" stop-color="#e56bb6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="petal" x2="1" y2="1"><stop stop-color="#ffe0f1"/><stop offset=".55" stop-color="#ed86c0"/><stop offset="1" stop-color="#8f3a83"/></linearGradient>
+</defs>
+<rect width="720" height="960" fill="url(#bg)"/>
+<circle cx="360" cy="380" r="310" fill="url(#glow)" opacity=".65"/>
+<g fill="#ffe8f6" opacity=".65">
+ <circle cx="105" cy="140" r="3"/><circle cx="570" cy="190" r="4"/><circle cx="610" cy="470" r="2"/><circle cx="150" cy="560" r="3"/><circle cx="480" cy="720" r="3"/><circle cx="270" cy="250" r="2"/>
+</g>
+<g transform="translate(360 390)">
+ <g fill="url(#petal)" stroke="#ffd6ec" stroke-opacity=".5" stroke-width="3">
+  <ellipse rx="76" ry="165" transform="rotate(0) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(45) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(90) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(135) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(180) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(225) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(270) translate(0 -82)"/>
+  <ellipse rx="76" ry="165" transform="rotate(315) translate(0 -82)"/>
+ </g>
+ <circle r="55" fill="#f9c2dd"/><circle r="27" fill="#a64d8d"/>
+</g>
+<path d="M360 540 C350 650 380 745 355 900" fill="none" stroke="#8bb58d" stroke-width="18" stroke-linecap="round"/>
+<path d="M358 700 C240 610 160 690 210 760 C265 800 320 750 358 700Z" fill="#54866b" stroke="#a3c79a" stroke-width="5"/>
+<path d="M360 790 C475 690 555 750 505 815 C455 850 405 815 360 790Z" fill="#54866b" stroke="#a3c79a" stroke-width="5"/>
+<text x="360" y="910" text-anchor="middle" fill="#ffe4f2" font-family="Georgia,serif" font-size="25" font-style="italic" letter-spacing="4">A PLACEHOLDER FOR RIMM</text>
+</svg>
