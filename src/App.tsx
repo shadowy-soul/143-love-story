@@ -135,7 +135,6 @@ function AsciiPortrait() {
 export default function App() {
   const [chosenNote, setChosenNote] = useState<string | null>(null);
   const [roseOpened, setRoseOpened] = useState(false);
-  const [letterOpened, setLetterOpened] = useState(false);
   useEffect(() => {
     document.documentElement.style.colorScheme = "dark";
 
@@ -325,34 +324,18 @@ export default function App() {
         </div>
       </section>
 
-      <section className={`final-chapter ${letterOpened ? "letter-is-open" : ""}`} id="letter">
+      <section className="final-chapter" id="letter">
         <div className="final-sparkle">✧</div>
         <p className="overline">ONE LAST THING</p>
         <h2>A letter, just for you.</h2>
-        <p className="envelope-invitation">{letterOpened ? "A little piece of my heart, unfolded." : "I tucked a few words inside. Open it when you're ready."}</p>
-        <div className={`love-envelope-wrap ${letterOpened ? "is-open" : ""}`}>
-          <article id="letter-message" className="letter-paper" aria-hidden={!letterOpened}>
-            <p className="letter-greeting">Dear Rimm,</p>
-            <p>If the whole world had a thousand languages, I'd still look for a thousand and one ways to remind you how special you are.</p>
-            <p>May life be gentle with your heart. May little things keep making you smile. And may you always find a bit of magic waiting around the corner.</p>
-            <p className="letter-end">You are my favourite kind of wonder. <span>♡</span></p>
-            <p className="letter-paper-sign">Forever in these little words,<br /><em>Harry Potter</em></p>
-          </article>
-          <button
-            className="envelope-button"
-            type="button"
-            aria-expanded={letterOpened}
-            aria-controls="letter-message"
-            onClick={() => setLetterOpened((opened) => !opened)}
-            aria-label={letterOpened ? "Fold the letter back into its envelope" : "Open the envelope and read the letter"}
-          >
-            <span className="envelope-back" />
-            <span className="envelope-flap" />
-            <span className="envelope-pocket" />
-            <span className="envelope-seal" aria-hidden="true">♡</span>
-            <span className="envelope-hint">{letterOpened ? "close my letter" : "tap to open"} <span aria-hidden="true">✧</span></span>
-          </button>
-        </div>
+        <p className="envelope-invitation">No envelope, no waiting. Just a few words from my heart to yours.</p>
+        <article className="love-letter-card">
+          <p className="letter-greeting">Dear Rimm,</p>
+          <p>If the whole world had a thousand languages, I'd still look for a thousand and one ways to remind you how special you are.</p>
+          <p>May life be gentle with your heart. May little things keep making you smile. And may you always find a bit of magic waiting around the corner.</p>
+          <p className="letter-end">You are my favourite kind of wonder. <span>♡</span></p>
+          <p className="letter-paper-sign">Forever in these little words,<br /><em>Harry Potter</em></p>
+        </article>
         <div className="final-143">143</div>
         <p className="final-meaning">I (1) · LOVE (4) · YOU (3)</p>
         <p className="final-signature">Made with love, <em>Harry Potter</em></p>
