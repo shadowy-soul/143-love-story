@@ -37,7 +37,9 @@ export default function StoryNavigation() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0);
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        setProgress(ratio * 100);
+        document.documentElement.style.setProperty("--story-parallax", `${ratio * -34}px`);
       });
     };
 
