@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Heart, Sparkles } from "lucide-react";
 
 const stars = Array.from({ length: 34 }, (_, index) => ({
@@ -50,6 +50,8 @@ const roseNotes = Array.from({ length: 143 }, (_, index) => {
  * - Add Rimm's portrait only after the repository is private.
  */
 export default function App() {
+  const [chosenNote, setChosenNote] = useState<string | null>(null);
+  const [roseOpened, setRoseOpened] = useState(false);
   useEffect(() => {
     document.documentElement.style.colorScheme = "dark";
 
@@ -147,7 +149,7 @@ export default function App() {
           <h2>A flower made<br />of <em>love notes.</em></h2>
           <p>Across the world, the words may change. The feeling doesn't. Each tiny note is a reminder that love can find its way into any language.</p>
         </div>
-        <div className="rose-art" role="img" aria-label="A glowing rose formed from 143 tiny multilingual love notes">
+        <div className={`rose-art ${roseOpened ? "rose-opened" : ""}`} role="group" aria-label="Interactive rose formed from 143 tiny multilingual love notes">
           <div className="rose-halo" />
           <svg className="rose-notes" viewBox="0 0 420 460" aria-hidden="true">
             <defs>
@@ -169,6 +171,8 @@ export default function App() {
             <path className="note-leaf" d="M207 330 C158 290 118 308 132 342 C151 359 180 347 207 330Z" />
             <path className="note-leaf" d="M211 365 C255 324 294 340 280 371 C259 390 235 378 211 365Z" />
           </svg>
+          <button type="button" className="rose-touch-hint" onClick={() => { setRoseOpened((opened) => !opened); setChosenNote(loveNotes[Math.floor(Math.random() * loveNotes.length)]); }} aria-label="Reveal a love note from the rose">{roseOpened ? "a little more love ♡" : "touch a petal"}</button>
+          {chosenNote && <div className="rose-note-reveal" role="status" aria-live="polite"><span>♡</span> {chosenNote}<button type="button" onClick={() => setChosenNote(null)} aria-label="Close love note">×</button></div>}
         </div>
         <p className="chapter-footnote">143 notes. One feeling. A whole universe.</p>
       </section>
@@ -185,6 +189,7 @@ export default function App() {
             <span className="firefly" key={index} style={{ left: `${(index * 29 + 5) % 95}%`, top: `${(index * 41 + 8) % 70}%`, animationDelay: `${index * 0.4}s` }} />
           ))}
           <div className="lotus lotus-one">✿</div><div className="lotus lotus-two">✿</div><div className="lotus lotus-three">✿</div>
+          <div className="scroll-love-notes" aria-hidden="true"><span>you are a little bit of magic</span><span>may your heart always feel at home</span><span>the world is softer with you in it</span><span>143 wishes, and they all find you</span><span>you make ordinary days glow</span></div>
         </div>
         <div className="dream-copy">
           <p className="overline">If I could build you a place</p>
