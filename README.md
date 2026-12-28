@@ -31,8 +31,31 @@ Run `npm run build`. Vite writes the production site to `dist/`.
 - `index.html`: page metadata and font loading.
 - `GUIDE.md`: beginner-friendly editing and testing instructions.
 
-## Personalization and privacy
-The portrait is currently a placeholder. Add Rimm's approved image only after making the repository private. Do not commit a personal photo while the repository is public.
+## Change the portrait image
+
+The current portrait is a **temporary decorative placeholder**, not a photo of Rimm.
+
+1. Open `public/images/portrait/` in the repository.
+2. Upload Rimm's approved photo there and name it `rimm.jpg` (or keep another filename).
+3. In `src/App.tsx`, find the image element inside the `reflection-chapter` section.
+4. Change the `src` value to `/images/portrait/rimm.jpg` (or your chosen filename).
+5. Commit the changes and refresh the site.
+
+**The exact line to change in `src/App.tsx`:**
+
+```tsx
+src="/images/portrait/temporary-placeholder.svg"
+```
+
+Change it to:
+
+```tsx
+src="/images/portrait/rimm.jpg"
+```
+
+If you choose a different filename or extension, make the `src` path match exactly. Keep the image inside `public/images/portrait/`.
+
+**Privacy:** make the repository private before uploading Rimm's personal photo. A public repository makes committed images publicly viewable and downloadable.
 
 ## Mobile-first notes
 The layout uses safe-area padding, touch-friendly controls and a reduced-motion fallback. Test at 320px, 375px, 390px, 430px and desktop widths.
