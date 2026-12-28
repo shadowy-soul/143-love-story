@@ -625,3 +625,55 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
   .primary-button:hover, .bouquet-flower:hover { transform: none; }
   .rose-touch-hint, .envelope-button, .story-nav-toggle { touch-action: manipulation; }
 }
+
+
+/* Reliable letter reveal: keep the paper in the document flow when opened. */
+.love-envelope-wrap.is-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  height: auto;
+  min-height: 0;
+  isolation: auto;
+}
+.love-envelope-wrap.is-open .letter-paper {
+  position: relative;
+  z-index: 5;
+  inset: auto;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.love-envelope-wrap.is-open .envelope-button {
+  position: relative;
+  z-index: 3;
+  inset: auto;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 190px;
+}
+.love-envelope-wrap.is-open .envelope-flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+}
+.love-envelope-wrap.is-open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.5);
+}
+@media (max-width: 600px) {
+  .love-envelope-wrap.is-open { width: min(88vw, 350px); }
+  .love-envelope-wrap.is-open .letter-paper {
+    padding: 1.15rem;
+    font-size: .86rem;
+    line-height: 1.68;
+  }
+  .love-envelope-wrap.is-open .envelope-button { height: 165px; }
+}
