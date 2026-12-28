@@ -433,3 +433,112 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   .envelope-flap, .letter-paper, .envelope-seal { transition-duration: .01ms; }
 }
+
+
+/* Scroll-led motion polish + a clearly lifted, readable letter. */
+.love-envelope-wrap {
+  height: clamp(360px, 88vw, 410px);
+  max-width: 390px;
+}
+.envelope-button {
+  z-index: 3;
+  height: 54%;
+}
+.letter-paper {
+  z-index: 2;
+  top: 0;
+  bottom: auto;
+  left: 5%;
+  right: 5%;
+  height: 78%;
+  min-height: 0;
+  max-height: 330px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateY(42%) scale(.96);
+}
+.love-envelope-wrap.is-open .letter-paper {
+  z-index: 8;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-3%) scale(1);
+}
+.love-envelope-wrap:not(.is-open) .letter-paper {
+  visibility: hidden;
+}
+.love-envelope-wrap.is-open .envelope-button {
+  z-index: 3;
+}
+@media (max-width: 600px) {
+  .love-envelope-wrap { height: clamp(370px, 112vw, 420px); }
+  .envelope-button { height: 52%; }
+  .letter-paper {
+    top: 0;
+    height: 76%;
+    max-height: 315px;
+    padding: 1rem;
+    font-size: .82rem;
+    line-height: 1.62;
+  }
+  .love-envelope-wrap.is-open .letter-paper { transform: translateY(-2%) scale(1); }
+}
+
+/* Each chapter now responds to the scroll position, not just page load. */
+.chapter, .final-chapter {
+  scroll-margin-top: 6rem;
+}
+.chapter .chapter-copy,
+.chapter .dream-copy,
+.chapter .portrait-frame,
+.chapter .bouquet,
+.chapter .dream-scene,
+.final-chapter > * {
+  transition:
+    opacity .9s ease,
+    transform 1s cubic-bezier(.2,.7,.2,1),
+    filter 1s ease;
+}
+.chapter:not(.is-visible) .chapter-copy,
+.chapter:not(.is-visible) .dream-copy,
+.chapter:not(.is-visible) .portrait-frame,
+.chapter:not(.is-visible) .bouquet {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(5px);
+}
+.chapter:not(.is-visible) .dream-scene {
+  opacity: .45;
+  transform: translateY(28px) scale(.97);
+}
+.chapter.is-visible .chapter-copy,
+.chapter.is-visible .dream-copy,
+.chapter.is-visible .portrait-frame,
+.chapter.is-visible .bouquet,
+.chapter.is-visible .dream-scene {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.dream-scene {
+  transform: translate3d(0, var(--story-parallax, 0px), 0);
+  will-change: transform;
+}
+.rose-art { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+.rose-chapter.is-visible .rose-art { animation: rose-arrive 1.1s both; }
+.rose-art.rose-opened { transform: scale(1.035) rotate(-1deg); filter: drop-shadow(0 0 24px #f08cbd30); }
+@keyframes rose-arrive {
+  from { opacity: 0; transform: translateY(34px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bouquet-flower { transition: transform .45s ease, filter .45s ease; cursor: pointer; }
+.bouquet-flower:hover { transform: translateY(-12px) rotate(8deg) scale(1.16); filter: drop-shadow(0 0 14px #f08cbd); }
+.chapter-footnote { transition: letter-spacing .5s ease, color .5s ease; }
+.rose-chapter.is-visible .chapter-footnote { letter-spacing: .08em; color: #f4c3df; }
+@media (prefers-reduced-motion: reduce) {
+  .chapter .chapter-copy, .chapter .dream-copy, .chapter .portrait-frame,
+  .chapter .bouquet, .chapter .dream-scene, .final-chapter > *,
+  .rose-art, .rose-chapter.is-visible .rose-art { transition: none; animation: none; }
+  .chapter:not(.is-visible) .chapter-copy, .chapter:not(.is-visible) .dream-copy,
+  .chapter:not(.is-visible) .portrait-frame, .chapter:not(.is-visible) .bouquet,
+  .chapter:not(.is-visible) .dream-scene { opacity: 1; transform: none; filter: none; }
+}
