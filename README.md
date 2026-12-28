@@ -31,38 +31,44 @@ Run `npm run build`. Vite writes the production site to `dist/`.
 - `index.html`: page metadata and font loading.
 - `GUIDE.md`: beginner-friendly editing and testing instructions.
 
-## Change the portrait image
+## Change the portrait image (IMPORTANT)
 
-The current portrait is a **temporary decorative placeholder**, not a photo of Rimm.
+A temporary rose illustration is currently shown in the portrait frame. It is only a placeholder — **it is not Rimm's photo**.
 
-1. Open `public/images/portrait/` in the repository.
-2. Upload Rimm's approved photo there and name it `rimm.jpg` (or keep another filename).
-3. In `src/App.tsx`, find the image element inside the `reflection-chapter` section.
-4. Change the `src` value to `/images/portrait/rimm.jpg` (or your chosen filename).
-5. Commit the changes and refresh the site.
+### The one line you will change later
 
-**The exact line to change in `src/App.tsx`:**
+Open **`src/App.tsx`**, find the `reflection-chapter` section, and look for this image element:
 
 ```tsx
-src="/images/portrait/temporary-placeholder.svg"
+<img
+  className="portrait-placeholder"
+  src="/images/portrait/temporary-placeholder.svg"  // ← CHANGE THIS PATH
+  alt="A dreamy pink-and-purple garden placeholder, not Rimm's portrait"
+/>
 ```
 
-Change it to:
+When you have Rimm's approved photo:
+
+1. Open the GitHub folder **`public/images/portrait/`**.
+2. Upload her photo there. For example, name it **`rimm.jpg`**.
+3. In `src/App.tsx`, change only the `src` line above to:
 
 ```tsx
 src="/images/portrait/rimm.jpg"
 ```
 
-If you choose a different filename or extension, make the `src` path match exactly. Keep the image inside `public/images/portrait/`.
+4. Update the `alt` text to describe the portrait, then commit the changes.
 
-**Privacy:** make the repository private before uploading Rimm's personal photo. A public repository makes committed images publicly viewable and downloadable.
+**Important:** the filename and extension in `src` must match the uploaded file exactly. Keep the new photo inside `public/images/portrait/`.
+
+**Privacy:** this repository is currently public. Make it private before uploading Rimm's personal photo; files committed to a public repository can be viewed and downloaded by anyone.
 
 ## Mobile-first notes
 The layout uses safe-area padding, touch-friendly controls and a reduced-motion fallback. Test at 320px, 375px, 390px, 430px and desktop widths.
 
 ## Next milestones
 1. Expand and verify the phrase data to 143 distinct languages.
-2. Add the approved portrait after repository privacy is enabled.
+2. Replace the temporary rose artwork with Rimm's approved portrait after repository privacy is enabled.
 3. Add a licensed ambient soundtrack with a functional play/pause control.
 4. Refine the lake reflection and add subtle parallax.
 5. Run mobile and accessibility QA, then deploy.

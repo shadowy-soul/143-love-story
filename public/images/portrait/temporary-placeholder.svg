@@ -1,29 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Temporary rose portrait placeholder</title>
+<desc id="desc">A soft, dreamy pink rose illustration with a violet garden background. Replace this file with Rimm's approved portrait later.</desc>
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#21112d"/><stop offset=".55" stop-color="#6d315f"/><stop offset="1" stop-color="#120d20"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#ffc5e4" stop-opacity=".95"/><stop offset="1" stop-color="#e56bb6" stop-opacity="0"/></radialGradient>
- <linearGradient id="petal" x2="1" y2="1"><stop stop-color="#ffe0f1"/><stop offset=".55" stop-color="#ed86c0"/><stop offset="1" stop-color="#8f3a83"/></linearGradient>
+ <linearGradient id="bg" x2="0.9" y2="1"><stop stop-color="#321b3d"/><stop offset=".52" stop-color="#6a315d"/><stop offset="1" stop-color="#17152d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f8a6d0" stop-opacity=".8"/><stop offset="1" stop-color="#f8a6d0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="petal" x2=".8" y2="1"><stop stop-color="#ffe1f0"/><stop offset=".48" stop-color="#ef8dbd"/><stop offset="1" stop-color="#a83f83"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#9fc39a"/><stop offset="1" stop-color="#315d50"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
 </defs>
-<rect width="720" height="960" fill="url(#bg)"/>
-<circle cx="360" cy="380" r="310" fill="url(#glow)" opacity=".65"/>
-<g fill="#ffe8f6" opacity=".65">
- <circle cx="105" cy="140" r="3"/><circle cx="570" cy="190" r="4"/><circle cx="610" cy="470" r="2"/><circle cx="150" cy="560" r="3"/><circle cx="480" cy="720" r="3"/><circle cx="270" cy="250" r="2"/>
-</g>
-<g transform="translate(360 390)">
- <g fill="url(#petal)" stroke="#ffd6ec" stroke-opacity=".5" stroke-width="3">
-  <ellipse rx="76" ry="165" transform="rotate(0) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(45) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(90) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(135) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(180) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(225) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(270) translate(0 -82)"/>
-  <ellipse rx="76" ry="165" transform="rotate(315) translate(0 -82)"/>
+<rect width="900" height="1200" fill="url(#bg)"/>
+<circle cx="450" cy="480" r="350" fill="url(#glow)" filter="url(#blur)"/>
+<g opacity=".45" fill="#f9d6eb"><circle cx="120" cy="180" r="3"/><circle cx="730" cy="230" r="4"/><circle cx="190" cy="730" r="3"/><circle cx="770" cy="820" r="3"/><circle cx="640" cy="120" r="2"/></g>
+<path d="M450 690 C455 830 430 980 470 1110" fill="none" stroke="#7ea77c" stroke-width="18" stroke-linecap="round"/>
+<path d="M450 900 C300 790 200 850 250 940 C320 1000 400 940 450 900Z" fill="url(#leaf)" stroke="#b4d3a7" stroke-opacity=".6" stroke-width="4"/>
+<path d="M455 980 C600 860 700 920 650 1000 C590 1050 520 1010 455 980Z" fill="url(#leaf)" stroke="#b4d3a7" stroke-opacity=".6" stroke-width="4"/>
+<g transform="translate(450 520)">
+ <ellipse rx="235" ry="190" fill="#d65c9d" opacity=".25" filter="url(#blur)"/>
+ <g fill="url(#petal)" stroke="#ffd6e9" stroke-opacity=".55" stroke-width="5">
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(-5)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(45)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(90)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(135)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(180)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(225)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(270)"/>
+  <ellipse cy="-105" rx="92" ry="175" transform="rotate(315)"/>
  </g>
- <circle r="55" fill="#f9c2dd"/><circle r="27" fill="#a64d8d"/>
+ <g fill="#f7b4d5" stroke="#ffe1f0" stroke-width="4">
+  <ellipse cy="-38" rx="58" ry="104" transform="rotate(15)"/>
+  <ellipse cy="-38" rx="58" ry="104" transform="rotate(95)"/>
+  <ellipse cy="-38" rx="58" ry="104" transform="rotate(175)"/>
+  <ellipse cy="-38" rx="58" ry="104" transform="rotate(255)"/>
+ </g>
+ <path d="M-38 -28 C-15 -105 83 -68 48 -5 C22 38 -42 28 -38 -28Z" fill="#b64a87" stroke="#ffe1f0" stroke-width="5"/>
+ <path d="M-22 -20 C-2 -65 34 -43 19 -12 C8 7 -18 5 -22 -20Z" fill="#ffe0ed"/>
 </g>
-<path d="M360 540 C350 650 380 745 355 900" fill="none" stroke="#8bb58d" stroke-width="18" stroke-linecap="round"/>
-<path d="M358 700 C240 610 160 690 210 760 C265 800 320 750 358 700Z" fill="#54866b" stroke="#a3c79a" stroke-width="5"/>
-<path d="M360 790 C475 690 555 750 505 815 C455 850 405 815 360 790Z" fill="#54866b" stroke="#a3c79a" stroke-width="5"/>
-<text x="360" y="910" text-anchor="middle" fill="#ffe4f2" font-family="Georgia,serif" font-size="25" font-style="italic" letter-spacing="4">A PLACEHOLDER FOR RIMM</text>
+<text x="450" y="1135" fill="#f8d7e9" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-style="italic" letter-spacing="3">a little placeholder, until your portrait blooms</text>
 </svg>
