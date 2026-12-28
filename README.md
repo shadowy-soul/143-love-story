@@ -3,14 +3,16 @@
 A mobile-first, scroll-based digital love story made for **Rimm 💝**, from **Harry Potter**.
 
 ## Current build
-The first visual foundation is committed: a responsive opening, six connected story chapters, a stylized rose, a dreamy CSS landscape, bouquet artwork and a personalized closing letter.
+The site now has a responsive opening, six connected story chapters, a text-particle rose made from 143 individual multilingual notes, a dreamy CSS landscape, bouquet artwork and a personalized closing letter. Chapters reveal as they enter the viewport, with a reduced-motion fallback.
+
+**Translation note:** the rose currently uses a smaller multilingual phrase bank repeated across 143 particles. It is not yet a verified collection of 143 distinct languages. That careful translation pass remains on the roadmap.
 
 ## Tech stack
 - React + TypeScript
 - Vite
-- CSS animations and responsive layouts
+- Responsive CSS and SVG text artwork
+- IntersectionObserver for lightweight scroll reveals
 - Lucide icons
-- GSAP is planned for later scroll choreography
 
 ## Run locally
 1. Install Node.js LTS.
@@ -23,21 +25,21 @@ The first visual foundation is committed: a responsive opening, six connected st
 Run `npm run build`. Vite writes the production site to `dist/`.
 
 ## Where to edit
-- `src/App.tsx`: chapter content, names, messages and interactions.
+- `src/App.tsx`: chapter content, names, messages, rose phrase data and interactions.
 - `src/styles.css`: colors, layout, responsive rules and visual effects.
 - `src/main.tsx`: React entry point.
 - `index.html`: page metadata and font loading.
 - `GUIDE.md`: beginner-friendly editing and testing instructions.
 
 ## Personalization and privacy
-The portrait is currently a placeholder. Add Rimm's approved image only after deciding whether the repository should be private: this repository is currently **public**, so any committed photo would be publicly accessible. The soundtrack toggle is a visual placeholder until a licensed audio file is added.
+The portrait is currently a placeholder. Add Rimm's approved image only after making the repository private. Do not commit a personal photo while the repository is public.
 
 ## Mobile-first notes
-The layout starts with narrow screens, uses safe-area padding, touch-friendly controls and a reduced-motion fallback. Test at 320px, 375px, 390px, 430px and desktop widths.
+The layout uses safe-area padding, touch-friendly controls and a reduced-motion fallback. Test at 320px, 375px, 390px, 430px and desktop widths.
 
 ## Next milestones
-1. Add and optimize the approved portrait (after repository privacy is addressed).
-2. Build the true 143-language rose from text particles.
-3. Add real scroll-triggered transitions and chapter choreography.
-4. Add a licensed ambient soundtrack and functional sound control.
+1. Expand and verify the phrase data to 143 distinct languages.
+2. Add the approved portrait after repository privacy is enabled.
+3. Add a licensed ambient soundtrack with a functional play/pause control.
+4. Refine the lake reflection and add subtle parallax.
 5. Run mobile and accessibility QA, then deploy.
