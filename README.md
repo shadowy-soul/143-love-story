@@ -33,7 +33,7 @@ Run `npm run build`. Vite writes the production site to `dist/`.
 
 ## Change the portrait image (IMPORTANT)
 
-A temporary rose illustration is currently shown in the portrait frame. It is only a placeholder — **it is not Rimm's photo**.
+A real pink rose photograph is now shown in the reflection frame as a temporary visual. It is **not Rimm's photo**. The image is hosted by Unsplash and credited to Sandy Millar.
 
 ### The one line you will change later
 
@@ -42,8 +42,8 @@ Open **`src/App.tsx`**, find the `reflection-chapter` section, and look for this
 ```tsx
 <img
   className="portrait-placeholder"
-  src="/images/portrait/temporary-placeholder.svg"  // ← CHANGE THIS PATH
-  alt="A dreamy pink-and-purple garden placeholder, not Rimm's portrait"
+  src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"  // ← CHANGE THIS URL
+  alt="A soft blush-pink rose in bloom, photographed by Sandy Millar"
 />
 ```
 
@@ -59,7 +59,7 @@ src="/images/portrait/rimm.jpg"
 
 4. Update the `alt` text to describe the portrait, then commit the changes.
 
-**Important:** the filename and extension in `src` must match the uploaded file exactly. Keep the new photo inside `public/images/portrait/`.
+**Important:** the filename and extension in `src` must match the uploaded file exactly. Keep the new photo inside `public/images/portrait/`. For this local-file version, replace the current Unsplash URL with `src="/images/portrait/rimm.jpg"`.
 
 **Privacy:** this repository is currently public. Make it private before uploading Rimm's personal photo; files committed to a public repository can be viewed and downloaded by anyone.
 
@@ -68,7 +68,7 @@ The layout uses safe-area padding, touch-friendly controls and a reduced-motion 
 
 ## Next milestones
 1. Expand and verify the phrase data to 143 distinct languages.
-2. Replace the temporary rose artwork with Rimm's approved portrait after repository privacy is enabled.
+2. Replace the temporary Unsplash rose photograph with Rimm's approved portrait after repository privacy is enabled.
 3. Add a licensed ambient soundtrack with a functional play/pause control.
 4. Refine the lake reflection and add subtle parallax.
 5. Run mobile and accessibility QA, then deploy.
