@@ -199,8 +199,8 @@ export default function App() {
           {/* TEMPORARY PLACEHOLDER — replace this image with Rimm's photo when ready. */}
           <img
             className="portrait-placeholder"
-            src="/images/portrait/temporary-placeholder.svg"
-            alt="A dreamy pink-and-purple garden placeholder, not Rimm's portrait"
+            src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"
+            alt="A soft blush-pink rose in bloom, photographed by Sandy Millar"
           />
           <div className="portrait-reflection" aria-hidden="true" />
         </div>
