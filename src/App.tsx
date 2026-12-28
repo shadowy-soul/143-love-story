@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Heart, Sparkles } from "lucide-react";
 
 const stars = Array.from({ length: 34 }, (_, index) => ({
@@ -39,6 +39,90 @@ const roseNotes = Array.from({ length: 143 }, (_, index) => {
     rotate: Math.sin(angle) * 12,
   };
 });
+
+function AsciiPortrait() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = "https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1000&q=85";
+    let frame = 0;
+    let disposed = false;
+
+    const render = () => {
+      if (disposed || !context || !canvas.clientWidth) return;
+      const columns = Math.max(48, Math.min(116, Math.floor(canvas.clientWidth / 5.2)));
+      const rows = Math.round(columns * 0.8);
+      const cellWidth = 8;
+      const cellHeight = 10;
+      const sample = document.createElement("canvas");
+      sample.width = columns;
+      sample.height = rows;
+      const sampleContext = sample.getContext("2d", { willReadFrequently: true });
+      if (!sampleContext) return;
+
+      sampleContext.fillStyle = "#170d20";
+      sampleContext.fillRect(0, 0, columns, rows);
+      try {
+        sampleContext.drawImage(image, 0, 0, columns, rows);
+        const pixels = sampleContext.getImageData(0, 0, columns, rows).data;
+        canvas.width = columns * cellWidth;
+        canvas.height = rows * cellHeight;
+        context.fillStyle = "#120b1b";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.font = "9px 'Courier New', monospace";
+        const shades = " .'\u00b7:;+=xX/**
+ * 143 — A Thousand Ways to Say I Love You@";
+        for (let y = 0; y < rows; y += 1) {
+          for (let x = 0; x < columns; x += 1) {
+            const offset = (y * columns + x) * 4;
+            const red = pixels[offset];
+            const green = pixels[offset + 1];
+            const blue = pixels[offset + 2];
+            const brightness = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
+            const char = shades[Math.min(shades.length - 1, Math.floor(brightness * shades.length))];
+            context.fillStyle = `rgba(${Math.min(255, red + 28)},${Math.max(90, green - 5)},${Math.min(255, blue + 22)},${0.5 + brightness * 0.5})`;
+            context.fillText(char, x * cellWidth + cellWidth / 2, y * cellHeight + cellHeight / 2);
+          }
+        }
+      } catch {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    };
+
+    const onLoad = () => { frame = window.requestAnimationFrame(render); };
+    image.addEventListener("load", onLoad);
+    if (image.complete && image.naturalWidth) onLoad();
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(render);
+    });
+    observer.observe(canvas);
+    return () => {
+      disposed = true;
+      image.removeEventListener("load", onLoad);
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="ascii-portrait"
+      role="img"
+      aria-label="A blush-pink rose rendered as a delicate portrait made from tiny ASCII characters"
+    />
+  );
+}
 
 /**
  * 143 — A Thousand Ways to Say I Love You
@@ -212,15 +296,10 @@ export default function App() {
 
       <section className="chapter reflection-chapter" id="reflection">
         <div className="chapter-label"><span>03</span> A LITTLE REFLECTION</div>
-        <div className="portrait-frame">
-          {/* Temporary rose photograph — replace with Rimm's approved portrait after making the repo private. */}
-          <img
-            className="portrait-placeholder"
-            src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"
-            alt="A soft blush-pink rose in bloom, photographed by Sandy Millar"
-            loading="lazy"
-            decoding="async"
-          />
+        <div className="portrait-frame ascii-portrait-frame">
+          {/* Temporary source image rendered as ASCII. Replace the source with Rimm's approved photo after the repo is private. */}
+          <AsciiPortrait />
+          <div className="ascii-caption" aria-hidden="true">R I M M · 1 4 3</div>
           <div className="portrait-reflection" aria-hidden="true" />
         </div>
         <div className="chapter-copy centered-copy">
