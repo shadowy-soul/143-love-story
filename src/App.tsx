@@ -196,11 +196,13 @@ export default function App() {
       <section className="chapter reflection-chapter" id="reflection">
         <div className="chapter-label"><span>03</span> A LITTLE REFLECTION</div>
         <div className="portrait-frame">
-          {/* TEMPORARY PLACEHOLDER — replace this image with Rimm's photo when ready. */}
+          {/* Temporary rose photograph — replace with Rimm's approved portrait after making the repo private. */}
           <img
             className="portrait-placeholder"
             src="https://images.unsplash.com/photo-1554836712-e6754d8f02ad?auto=format&fit=crop&w=1400&q=85"
             alt="A soft blush-pink rose in bloom, photographed by Sandy Millar"
+            loading="lazy"
+            decoding="async"
           />
           <div className="portrait-reflection" aria-hidden="true" />
         </div>
