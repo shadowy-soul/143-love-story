@@ -79,8 +79,7 @@ function AsciiPortrait() {
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.font = "9px 'Courier New', monospace";
-        const shades = " .'\u00b7:;+=xX/**
- * 143 — A Thousand Ways to Say I Love You@";
+        const shades = " .,:;!+*x%#@";
         for (let y = 0; y < rows; y += 1) {
           for (let x = 0; x < columns; x += 1) {
             const offset = (y * columns + x) * 4;
