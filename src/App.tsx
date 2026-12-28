@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Heart, Volume2, VolumeX, Sparkles, Flower2 } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowDown, ArrowUpRight, Heart, Sparkles } from "lucide-react";
 
 const stars = Array.from({ length: 34 }, (_, index) => ({
   id: index,
@@ -9,28 +9,77 @@ const stars = Array.from({ length: 34 }, (_, index) => ({
   size: index % 5 === 0 ? 3 : 2,
 }));
 
+// A small phrase library is repeated as 143 individual notes in the rose.
+// Translation wording can vary by dialect; native-speaker review is welcome.
+const loveNotes = [
+  "I love you", "Je t'aime", "Te amo", "Ich liebe dich", "Ti amo",
+  "Eu te amo", "Я тебя люблю", "愛してる", "사랑해", "我爱你",
+  "আমি তোমায় ভালোবাসি", "أحبك", "मैं तुमसे प्यार करता हूँ",
+  "Seni seviyorum", "Ik hou van jou", "Kocham cię", "愛してます",
+  "Σ' αγαπώ", "T'estimo", "Miluji tě", "Jeg elsker dig",
+  "Jag älskar dig", "Ninakupenda", "Nakupenda", "Mahal kita",
+  "ฉันรักคุณ", "Anh yêu em", "Te iubesc", "Volim te",
+  "Aš tave myliu", "Mən səni sevirəm", "Ես քեզ սիրում եմ",
+  "אני אוהב אותך", "دوستت دارم", "Main tumse pyar karta hoon",
+  "আমি তোমাকে ভালোবাসি", "હું તને પ્રેમ કરું છું", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+  "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
+  "હું તને ચાહું છું", "Mo nifẹ rẹ", "Ngiyakuthanda",
+  "Ke a go rata", "Aloha wau iā ʻoe", "Ua here au ia oe",
+];
+
+const roseNotes = Array.from({ length: 143 }, (_, index) => {
+  // A sunflower-like spiral, kept inside the rose-head silhouette.
+  const angle = index * 2.399963;
+  const radius = 7 + Math.sqrt(index / 143) * 88;
+  return {
+    id: index,
+    x: 210 + Math.cos(angle) * radius,
+    y: 145 + Math.sin(angle) * radius * 0.83,
+    phrase: loveNotes[index % loveNotes.length],
+    rotate: Math.sin(angle) * 12,
+  };
+});
+
 /**
  * 143 — A Thousand Ways to Say I Love You
  *
  * BEGINNER GUIDE:
- * - Each chapter is a semantic <section> so it remains readable and accessible.
- * - CSS handles the ambient background and responsive layout.
- * - We add scroll animation chapter-by-chapter after the visual foundation is approved.
- * - Replace the portrait placeholder in Chapter 4 with Rimm's chosen photo asset.
+ * - Every chapter is a semantic section with a stable anchor ID.
+ * - The IntersectionObserver below reveals chapters as they enter view.
+ * - The rose contains 143 individually positioned multilingual text notes.
+ * - Add Rimm's portrait only after the repository is private.
  */
 export default function App() {
-  const [musicOn, setMusicOn] = useState(false);
-  const [showIntro, setShowIntro] = useState(true);
-
-  // Keep the browser theme bar in sync with the dark visual identity.
   useEffect(() => {
     document.documentElement.style.colorScheme = "dark";
+
+    // Scroll reveals are intentionally lightweight and respect reduced motion.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const chapters = document.querySelectorAll<HTMLElement>(".chapter, .final-chapter");
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      chapters.forEach((chapter) => chapter.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    chapters.forEach((chapter) => observer.observe(chapter));
+    return () => observer.disconnect();
   }, []);
 
   const beginStory = () => {
-    setShowIntro(false);
-    // Browsers require sound to begin after a visitor's tap.
-    // The real soundtrack will be connected in the audio implementation step.
+    document.getElementById("rose")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -57,16 +106,7 @@ export default function App() {
         <a className="wordmark" href="#home" aria-label="143 home">
           <span className="wordmark-heart">♡</span> 143
         </a>
-        <button
-          className="sound-button"
-          type="button"
-          onClick={() => setMusicOn((value) => !value)}
-          aria-label={musicOn ? "Turn music off" : "Turn music on"}
-          title="Sound setting — soundtrack coming in the next build step"
-        >
-          {musicOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
-          <span>{musicOn ? "Sound on" : "Sound off"}</span>
-        </button>
+        <span className="topbar-note">A story for Rimm</span>
       </header>
 
       <section className="hero" id="home" aria-labelledby="hero-title">
@@ -81,7 +121,7 @@ export default function App() {
             So I made you a little world of them.
           </p>
           <button className="primary-button" onClick={beginStory} type="button">
-            <span>{showIntro ? "Begin our little story" : "Our story begins"}</span>
+            <span>Begin our little story</span>
             <ArrowUpRight size={17} />
           </button>
           <div className="hero-signature">with love, <span>Harry Potter</span></div>
@@ -104,20 +144,33 @@ export default function App() {
         <div className="chapter-label"><span>01</span> THE LANGUAGE OF LOVE</div>
         <div className="chapter-copy">
           <p className="overline">143 little letters</p>
-          <h2>A flower made<br />of <em>every language.</em></h2>
-          <p>Across the world, the words may change. The feeling doesn't. Imagine every petal carrying a different way to say the same beautiful thing.</p>
+          <h2>A flower made<br />of <em>love notes.</em></h2>
+          <p>Across the world, the words may change. The feeling doesn't. Each tiny note is a reminder that love can find its way into any language.</p>
         </div>
-        <div className="rose-art" aria-label="An illustrated glowing rose made of delicate petals">
+        <div className="rose-art" role="img" aria-label="A glowing rose formed from 143 tiny multilingual love notes">
           <div className="rose-halo" />
-          <div className="rose-head"><i /><i /><i /><i /><i /><i /><i /></div>
-          <div className="rose-stem" />
-          <div className="rose-leaf leaf-left" /><div className="rose-leaf leaf-right" />
-          <span className="rose-word word-a">I love you</span>
-          <span className="rose-word word-b">Je t'aime</span>
-          <span className="rose-word word-c">Te amo</span>
-          <span className="rose-word word-d">আমি তোমায় ভালোবাসি</span>
+          <svg className="rose-notes" viewBox="0 0 420 460" aria-hidden="true">
+            <defs>
+              <linearGradient id="noteGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#ffe4f2" />
+                <stop offset="100%" stopColor="#e77ab9" />
+              </linearGradient>
+            </defs>
+            {roseNotes.map((note) => (
+              <text
+                key={note.id}
+                x={note.x}
+                y={note.y}
+                transform={`rotate(${note.rotate} ${note.x} ${note.y})`}
+                textAnchor="middle"
+              >{note.phrase}</text>
+            ))}
+            <path className="note-stem" d="M210 232 C212 290 204 350 210 420" />
+            <path className="note-leaf" d="M207 330 C158 290 118 308 132 342 C151 359 180 347 207 330Z" />
+            <path className="note-leaf" d="M211 365 C255 324 294 340 280 371 C259 390 235 378 211 365Z" />
+          </svg>
         </div>
-        <p className="chapter-footnote">One heart. A thousand ways to say it.</p>
+        <p className="chapter-footnote">143 notes. One feeling. A whole universe.</p>
       </section>
 
       <section className="chapter dream-chapter" id="dream">
@@ -144,9 +197,9 @@ export default function App() {
         <div className="chapter-label"><span>03</span> A LITTLE REFLECTION</div>
         <div className="portrait-frame">
           <div className="portrait-placeholder">
-            <Flower2 size={34} strokeWidth={1} />
+            <span className="portrait-heart">♡</span>
             <span>Rimm's portrait will bloom here</span>
-            <small>Photo asset to be added</small>
+            <small>Personal photo — added after repository privacy is enabled</small>
           </div>
           <div className="portrait-reflection" aria-hidden="true" />
         </div>
