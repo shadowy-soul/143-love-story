@@ -39,7 +39,7 @@ export default function StoryNavigation() {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
         setProgress(ratio * 100);
-        document.documentElement.style.setProperty("--story-parallax", `${ratio * -34}px`);
+        document.documentElement.style.setProperty("--story-parallax", `${ratio * -34}px`);\n        document.documentElement.style.setProperty("--scroll-progress", String(ratio));\n        document.documentElement.style.setProperty("--scroll-glow", `${0.12 + ratio * 0.22}`);
       });
     };
 
